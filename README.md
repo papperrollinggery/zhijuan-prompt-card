@@ -137,6 +137,12 @@ See [Model Compatibility](docs/MODELS.md) for tested adapters and reporting guid
 
 See [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the full public policy surface.
 
+## Support the Creator
+
+The floating panel includes a small coffee button with an optional Alipay support QR and maintainer WeChat contact.
+
+Support is completely voluntary. It does not change any extension feature, grant a commercial license, create a paid support plan, or act as a community group entry requirement. If you add the maintainer on WeChat, note `Zhijuan Prompt Card` for the community group or creator business contact.
+
 ## Documentation
 
 | Need | Link |

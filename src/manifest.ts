@@ -24,6 +24,12 @@ const manifest = {
     '48': 'icons/icon-48.png',
     '128': 'icons/icon-128.png'
   },
+  web_accessible_resources: [
+    {
+      resources: ['support/alipay-coffee-qr.png'],
+      matches: ['http://*/*', 'https://*/*', 'file:///*']
+    }
+  ],
   content_scripts: [
     {
       matches: ['http://*/*', 'https://*/*', 'file:///*'],

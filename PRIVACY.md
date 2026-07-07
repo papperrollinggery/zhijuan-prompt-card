@@ -56,9 +56,17 @@ The extension does not include:
 - Analytics.
 - Telemetry.
 - Advertising tracking.
-- Payment code.
+- Built-in payment processing, payment verification, subscriptions, or credits.
 - Built-in Zhijuan cloud forwarding.
-- Supabase, Firebase, Google identity, Stripe, or WeChat integrations.
+- Supabase, Firebase, Google identity, Stripe, or hosted WeChat integrations.
+
+## Optional Creator Support
+
+The floating panel may show an optional "Buy me a coffee" support entry with a static Alipay QR code and the maintainer's WeChat ID.
+
+This support entry is voluntary. It does not unlock extension features, create a commercial license, provide paid support, or act as a group-access requirement.
+
+The extension does not process payments, verify payments, store payment records, or send support/contact activity to a Zhijuan-operated server. Any Alipay payment or WeChat contact action happens outside the extension in the user's Alipay or WeChat app.
 
 ## Removing Local Data
 

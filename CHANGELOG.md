@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+**English**
+
+- Adds an optional coffee support entry in the floating panel with Alipay and WeChat creator contact details.
+- Clarifies that creator support is voluntary and does not affect extension features, commercial licensing, paid support, or community group access.
+
+**中文**
+
+- 在浮窗里新增可选的“请我喝杯咖啡”入口，展示支付宝赞赏码和创作者绿泡泡联系方式。
+- 明确赞赏完全自愿，不影响插件功能，也不代表商业授权、付费客服或进群门槛。
+
 ## 0.3.5
 
 **English**

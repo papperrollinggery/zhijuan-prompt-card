@@ -137,6 +137,12 @@ gpt-5.5
 
 完整公开说明见 [PRIVACY.md](PRIVACY.md)、[SECURITY.md](SECURITY.md) 和 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
+## 支持创作者
+
+浮窗里有一个很小的咖啡入口，可以看到可选的支付宝赞赏码和维护者绿泡泡。
+
+赞赏完全自愿，不影响任何插件功能，也不代表商业授权、付费客服或进群门槛。如果你加维护者绿泡泡，请备注 `Zhijuan Prompt Card`，可以申请加入交流群，或沟通创作者商务合作。
+
 ## 文档入口
 
 | 需求 | 链接 |

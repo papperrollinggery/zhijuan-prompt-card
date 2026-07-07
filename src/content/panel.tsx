@@ -50,6 +50,7 @@ const HISTORY_DRAWER_MIN_WIDTH = 220;
 const HISTORY_DRAWER_DEFAULT_WIDTH = 300;
 const HISTORY_DRAWER_MAX_WIDTH = 430;
 const QUICK_HISTORY_DRAWER_LIMIT = 12;
+const SUPPORT_QR_PATH = 'support/alipay-coffee-qr.png';
 
 const copy = {
   en: {
@@ -128,7 +129,20 @@ const copy = {
     jsonCopied: 'JSON prompt copied',
     negativeCopied: 'Negative copied',
     updateAvailable: 'New version available',
-    updateCta: 'View update notes'
+    updateCta: 'View update notes',
+    supportButton: 'Support',
+    supportTitle: 'Buy me a coffee',
+    supportLead: 'Like this little tool? You can buy me a coffee.',
+    supportNote: 'It helps me keep maintaining and improving it.',
+    supportBoundary: 'Support is completely voluntary. Features stay free.',
+    supportBoundaryNote: 'It is not a commercial license, paid support plan, or group access requirement.',
+    supportAlipay: 'Scan with Alipay',
+    supportQrAlt: 'Alipay support QR code',
+    supportPaymentBadge: 'Alipay QR',
+    supportContactLabel: 'WeChat',
+    supportContactNote: 'For the community group or creator business contact.',
+    supportContactRemark: 'Add "Zhijuan Prompt Card" in your request.',
+    supportClose: 'Close support panel'
   },
   zh: {
     lens: '结果镜头',
@@ -206,7 +220,20 @@ const copy = {
     jsonCopied: '已复制 JSON 提示词',
     negativeCopied: '已复制反向词',
     updateAvailable: '发现新版本',
-    updateCta: '查看更新说明'
+    updateCta: '查看更新说明',
+    supportButton: '支持一下',
+    supportTitle: '请我喝杯咖啡',
+    supportLead: '喜欢这个小工具的话，可以请我喝杯咖啡。',
+    supportNote: '这会支持我继续维护和改进。',
+    supportBoundary: '赞赏完全自愿，功能照常免费使用。',
+    supportBoundaryNote: '不是商业授权，也不是付费客服。进群不设门槛。',
+    supportAlipay: '支付宝扫码支持',
+    supportQrAlt: '支付宝赞赏二维码',
+    supportPaymentBadge: '支付宝二维码',
+    supportContactLabel: '绿泡泡',
+    supportContactNote: '想进交流群或聊商务合作。',
+    supportContactRemark: '加我时备注：Zhijuan Prompt Card',
+    supportClose: '关闭支持面板'
   }
 } as const;
 
@@ -224,7 +251,9 @@ export function Panel(props: PanelProps) {
   const [historyDrawerOpen, setHistoryDrawerOpen] = useState(false);
   const [historyDrawerWidth, setHistoryDrawerWidth] = useState(HISTORY_DRAWER_DEFAULT_WIDTH);
   const [historyTabVisible, setHistoryTabVisible] = useState(false);
+  const [supportOpen, setSupportOpen] = useState(false);
   const [updateInfo, setUpdateInfo] = useState<UpdateInfo>(() => createIdleUpdateInfo());
+  const supportQrSrc = useMemo(() => getExtensionAssetUrl(SUPPORT_QR_PATH), []);
   const autoExpandToken = getAutoExpandToken(state, fileDragActive);
   const lastAutoExpandToken = useRef('');
   const drawerHistoryEntries = props.historyEntries;
@@ -239,6 +268,10 @@ export function Panel(props: PanelProps) {
     lastAutoExpandToken.current = autoExpandToken;
     if (chrome.collapsed) chrome.setCollapsed(false);
   }, [autoExpandToken, chrome.collapsed]);
+
+  useEffect(() => {
+    if (chrome.collapsed) setSupportOpen(false);
+  }, [chrome.collapsed]);
 
   useEffect(() => {
     syncPanelHostBounds(state.open, chrome.position, chrome.collapsed);
@@ -305,6 +338,7 @@ export function Panel(props: PanelProps) {
   const historyAccessSide = getHistoryAccessSide(chrome.position, historyDrawerWidth);
   const historyDrawerPlacement = getHistoryDrawerPlacement(chrome.position, historyDrawerOpen, historyDrawerWidth);
   const historyTabPlacement = getHistoryTabPlacement(chrome.position, historyAccessSide);
+  const supportPopoverStyle = getSupportPopoverPlacement(chrome.position);
 
   return (
     <>
@@ -417,6 +451,20 @@ export function Panel(props: PanelProps) {
             <div className="zpc-header-controls">
               <LanguageToggle language={language} labels={labels} onChange={props.onLanguageChange} />
               <button
+                className={supportOpen ? 'zpc-icon-button zpc-support-button is-active' : 'zpc-icon-button zpc-support-button'}
+                type="button"
+                onPointerDown={(event) => event.stopPropagation()}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setSupportOpen((open) => !open);
+                }}
+                aria-label={labels.supportButton}
+                title={labels.supportButton}
+                aria-expanded={supportOpen}
+              >
+                <IconCoffee />
+              </button>
+              <button
                 className="zpc-icon-button"
                 type="button"
                 onClick={props.onOpenSettings}
@@ -527,6 +575,7 @@ export function Panel(props: PanelProps) {
         </div>
       ) : null}
       </section>
+      {!chrome.collapsed && supportOpen ? <SupportPopover labels={labels} qrSrc={supportQrSrc} style={supportPopoverStyle} onClose={() => setSupportOpen(false)} /> : null}
     </>
   );
 }
@@ -1116,6 +1165,46 @@ function getHistoryPreviewWidth(position: Pick<PanelChromeState, 'x'>, side: 'le
   return Math.round(Math.min(360, Math.max(140, available)));
 }
 
+function getSupportPopoverPlacement(position: Pick<PanelChromeState, 'x' | 'y'>): CSSProperties {
+  const panelWidth = Math.min(PANEL_EXPANDED_WIDTH, window.innerWidth - PANEL_MARGIN * 2);
+  const compact = window.innerWidth < 720;
+  const width = Math.round(compact ? Math.min(360, window.innerWidth - PANEL_MARGIN * 2) : 560);
+  const preferredLeft = compact ? position.x + 8 : position.x + panelWidth + 12;
+  const fallbackLeft = position.x - width - 12;
+  const hasRightRoom = preferredLeft + width <= window.innerWidth - PANEL_MARGIN;
+  const left = Math.round(Math.min(window.innerWidth - width - PANEL_MARGIN, Math.max(PANEL_MARGIN, hasRightRoom || compact ? preferredLeft : fallbackLeft)));
+  if (compact) {
+    return {
+      left,
+      top: PANEL_MARGIN,
+      width,
+      maxHeight: Math.round(window.innerHeight - PANEL_MARGIN * 2)
+    };
+  }
+
+  const headerBottom = position.y + 72;
+  const belowSpace = window.innerHeight - headerBottom - PANEL_MARGIN;
+  const minUsefulHeight = 240;
+
+  if (belowSpace >= minUsefulHeight || position.y < window.innerHeight / 3) {
+    return {
+      left,
+      top: Math.round(Math.max(PANEL_MARGIN, headerBottom)),
+      width,
+      maxHeight: Math.round(Math.max(180, Math.min(420, belowSpace)))
+    };
+  }
+
+  const aboveSpace = Math.max(180, position.y - PANEL_MARGIN - 8);
+  const maxHeight = Math.round(Math.min(420, aboveSpace));
+  return {
+    left,
+    top: Math.round(Math.max(PANEL_MARGIN, position.y - maxHeight - 8)),
+    width,
+    maxHeight
+  };
+}
+
 function formatHistoryDate(value: string): string {
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? value : date.toLocaleString();
@@ -1157,6 +1246,47 @@ function LanguageToggle(props: {
         EN
       </button>
     </div>
+  );
+}
+
+function SupportPopover(props: { labels: (typeof copy)[UiLanguage]; qrSrc: string; style: CSSProperties; onClose: () => void }) {
+  return (
+    <aside
+      className="zpc-support-popover"
+      aria-label={props.labels.supportTitle}
+      style={props.style}
+      onPointerDown={(event) => event.stopPropagation()}
+      onClick={(event) => event.stopPropagation()}
+    >
+      <div className="zpc-support-popover__head">
+        <div>
+          <span>{props.labels.supportButton}</span>
+          <strong>{props.labels.supportTitle}</strong>
+        </div>
+        <button type="button" className="zpc-support-close" onClick={props.onClose} aria-label={props.labels.supportClose} title={props.labels.supportClose}>
+          <IconClose />
+        </button>
+      </div>
+      <div className="zpc-support-content">
+        <div className="zpc-support-copy">
+          <p>{props.labels.supportLead}</p>
+          <p>{props.labels.supportNote}</p>
+          <p className="zpc-support-boundary">{props.labels.supportBoundary}</p>
+          <p className="zpc-support-boundary">{props.labels.supportBoundaryNote}</p>
+        </div>
+        <figure className="zpc-support-qr-card">
+          <span>{props.labels.supportPaymentBadge}</span>
+          <img src={props.qrSrc} alt={props.labels.supportQrAlt} />
+          <figcaption>{props.labels.supportAlipay}</figcaption>
+        </figure>
+        <div className="zpc-support-contact">
+          <span>{props.labels.supportContactLabel}</span>
+          <strong>Caco3KinSpencer</strong>
+          <p>{props.labels.supportContactNote}</p>
+          <p>{props.labels.supportContactRemark}</p>
+        </div>
+      </div>
+    </aside>
   );
 }
 
@@ -1739,6 +1869,20 @@ function IconTrash() {
   );
 }
 
+function IconCoffee() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M7 8.2h9v5.2c0 2.6-1.7 4.3-4.3 4.3h-.4C8.7 17.7 7 16 7 13.4V8.2Z" />
+      <path d="M16 10.1h1.2c1.2 0 2 .8 2 1.9s-.8 1.9-2 1.9H16" />
+      <path d="M8.2 6.1h6.6" />
+      <path d="M9 4.1v1" />
+      <path d="M12 3.7v1.4" />
+      <path d="M15 4.1v1" />
+      <path d="M7.6 20h8.8" />
+    </svg>
+  );
+}
+
 function IconImage() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1800,4 +1944,8 @@ function IconSettings() {
       <path d="M11 15.3v3.4" />
     </svg>
   );
+}
+
+function getExtensionAssetUrl(path: string): string {
+  return typeof globalThis.chrome?.runtime?.getURL === 'function' ? globalThis.chrome.runtime.getURL(path) : path;
 }

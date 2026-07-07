@@ -33,7 +33,7 @@ const textExtensions = new Set([
   '.yml',
   '.yaml'
 ]);
-const skippedFiles = new Set(['scripts/check-release.mjs', 'zhijuan_codex_oss_launch_prompt.md']);
+const skippedFiles = new Set(['.git', 'scripts/check-release.mjs', 'zhijuan_codex_oss_launch_prompt.md']);
 
 function fail(message) {
   console.error(`release check failed: ${message}`);
