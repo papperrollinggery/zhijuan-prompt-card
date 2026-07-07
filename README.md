@@ -145,6 +145,7 @@ See [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md), and [THIRD_PARTY_NOTIC
 | Install and release process | [docs/RELEASE.md](docs/RELEASE.md) |
 | Model compatibility | [docs/MODELS.md](docs/MODELS.md) |
 | Manual installed-extension checks | [docs/installed-extension-acceptance.md](docs/installed-extension-acceptance.md) |
+| Responsible use | [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md) |
 | Screenshots and assets | [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) |
 | Contribution guide | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Code of conduct | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) |
@@ -191,3 +192,5 @@ Contributions are welcome for browser compatibility, prompt schema improvements,
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+The license covers this repository's code. It does not grant rights to third-party images, screenshots, brands, logos, UI designs, or outputs generated through external tools. See [Responsible Use](RESPONSIBLE_USE.md).

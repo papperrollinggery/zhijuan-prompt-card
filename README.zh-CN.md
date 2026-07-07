@@ -145,6 +145,7 @@ gpt-5.5
 | 安装与发布流程 | [docs/RELEASE.md](docs/RELEASE.md) |
 | 模型兼容性 | [docs/MODELS.md](docs/MODELS.md) |
 | 已安装扩展验收检查 | [docs/installed-extension-acceptance.md](docs/installed-extension-acceptance.md) |
+| 负责任使用 | [RESPONSIBLE_USE.md](RESPONSIBLE_USE.md) |
 | 截图与素材 | [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md) |
 | 贡献指南 | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | 行为准则 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) |
@@ -191,3 +192,5 @@ Release tag 保持机器友好格式，例如 `v0.3.5`。详细用户可见变�
 ## License
 
 Apache-2.0。见 [LICENSE](LICENSE) 和 [NOTICE](NOTICE)。
+
+该授权只覆盖本仓库代码，不授予第三方图片、截图、品牌、logo、UI 设计或通过外部工具生成的输出的权利。见 [负责任使用](RESPONSIBLE_USE.md)。
