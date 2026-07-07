@@ -496,10 +496,15 @@
 .zpc-support-popover__head span,
 .zpc-support-contact span {
   color: var(--zpc-lake);
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 900;
   line-height: 1.2;
   text-transform: uppercase;
+}
+
+.zpc-support-popover__head span {
+  font-size: 12px;
+  line-height: 1.25;
 }
 
 .zpc-support-popover__head strong {
@@ -538,6 +543,7 @@
 }
 
 .zpc-support-popover p {
+  margin: 0;
   color: var(--zpc-soft);
   font-size: 13px;
   font-weight: 700;
@@ -546,18 +552,20 @@
 
 .zpc-support-content {
   display: grid;
-  grid-template-areas:
-    "copy qr"
-    "contact qr";
   grid-template-columns: minmax(270px, 1fr) 210px;
   gap: 16px;
   align-items: start;
 }
 
+.zpc-support-main {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
 .zpc-support-copy {
   display: grid;
-  grid-area: copy;
-  gap: 7px;
+  gap: 6px;
   min-width: 0;
 }
 
@@ -573,7 +581,6 @@
 
 .zpc-support-qr-card {
   display: grid;
-  grid-area: qr;
   justify-items: center;
   gap: 7px;
   margin: 0;
@@ -608,7 +615,6 @@
 
 .zpc-support-contact {
   display: grid;
-  grid-area: contact;
   gap: 5px;
   padding: 10px;
   border: 1px solid rgba(130, 184, 155, 0.24);
@@ -631,11 +637,11 @@
 
 @media (max-width: 720px) {
   .zpc-support-content {
-    grid-template-areas:
-      "copy"
-      "qr"
-      "contact";
     grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .zpc-support-main {
     gap: 12px;
   }
 

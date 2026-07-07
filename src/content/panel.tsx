@@ -134,8 +134,8 @@ const copy = {
     supportTitle: 'Buy me a coffee',
     supportLead: 'Like this little tool? You can buy me a coffee.',
     supportNote: 'It helps me keep maintaining and improving it.',
-    supportBoundary: 'Support is completely voluntary. Features stay free.',
-    supportBoundaryNote: 'It is not a commercial license, paid support plan, or group access requirement.',
+    supportBoundary: 'Only support if you feel like it; features stay the same.',
+    supportBoundaryNote: 'Licensing, support, and group access are not tied to tips.',
     supportAlipay: 'Scan with Alipay',
     supportQrAlt: 'Alipay support QR code',
     supportPaymentBadge: 'Alipay QR',
@@ -225,8 +225,8 @@ const copy = {
     supportTitle: '请我喝杯咖啡',
     supportLead: '喜欢这个小工具的话，可以请我喝杯咖啡。',
     supportNote: '这会支持我继续维护和改进。',
-    supportBoundary: '赞赏完全自愿，功能照常免费使用。',
-    supportBoundaryNote: '不是商业授权，也不是付费客服。进群不设门槛。',
+    supportBoundary: '想支持就随手支持，不影响任何功能。',
+    supportBoundaryNote: '商业授权、客服和进群都不和赞赏绑定。',
     supportAlipay: '支付宝扫码支持',
     supportQrAlt: '支付宝赞赏二维码',
     supportPaymentBadge: '支付宝二维码',
@@ -1268,23 +1268,25 @@ function SupportPopover(props: { labels: (typeof copy)[UiLanguage]; qrSrc: strin
         </button>
       </div>
       <div className="zpc-support-content">
-        <div className="zpc-support-copy">
-          <p>{props.labels.supportLead}</p>
-          <p>{props.labels.supportNote}</p>
-          <p className="zpc-support-boundary">{props.labels.supportBoundary}</p>
-          <p className="zpc-support-boundary">{props.labels.supportBoundaryNote}</p>
+        <div className="zpc-support-main">
+          <div className="zpc-support-copy">
+            <p>{props.labels.supportLead}</p>
+            <p>{props.labels.supportNote}</p>
+            <p className="zpc-support-boundary">{props.labels.supportBoundary}</p>
+            <p className="zpc-support-boundary">{props.labels.supportBoundaryNote}</p>
+          </div>
+          <div className="zpc-support-contact">
+            <span>{props.labels.supportContactLabel}</span>
+            <strong>Caco3KinSpencer</strong>
+            <p>{props.labels.supportContactNote}</p>
+            <p>{props.labels.supportContactRemark}</p>
+          </div>
         </div>
         <figure className="zpc-support-qr-card">
           <span>{props.labels.supportPaymentBadge}</span>
           <img src={props.qrSrc} alt={props.labels.supportQrAlt} />
           <figcaption>{props.labels.supportAlipay}</figcaption>
         </figure>
-        <div className="zpc-support-contact">
-          <span>{props.labels.supportContactLabel}</span>
-          <strong>Caco3KinSpencer</strong>
-          <p>{props.labels.supportContactNote}</p>
-          <p>{props.labels.supportContactRemark}</p>
-        </div>
       </div>
     </aside>
   );
